@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Comfort Animals 🐱🐰</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    h1 {
+      margin-bottom: 20px;
+    }
+
+    .choices {
+      display: flex;
+      gap: 30px;
+    }
+
+    .choices img {
+      width: 220px;
+      border-radius: 16px;
+      cursor: pointer;
+      transition: transform 0.2s;
+    }
+
+    .choices img:hover {
+      transform: scale(1.05);
+    }
+
+    /* Jumpscare overlay */
+    #jumpscare {
+      position: fixed;
+      inset: 0;
+      background: black;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+    }
+
+    #jumpscare img {
+      width: 100vw;
+      height: 100vh;
+      object-fit: cover;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Pick your comfort animal 💕</h1>
+
+  <div class="choices">
+    <img id="cat" src="https://images.unsplash.com/photo-1518791841217-8f162f1e1131" alt="Cat">
+    <img id="bunny" src="https://images.unsplash.com/photo-1585110396000-c9ffd4e4b308" alt="Bunny">
+  </div>
+
+  <!-- Jumpscare -->
+  <div id="jumpscare">
+    <img src="https://i.imgur.com/6XKjK0D.jpg" alt="SCARY">
+  </div>
+
+  <audio id="scream">
+    <source src="https://www.myinstants.com/media/sounds/jumpscare.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    let triggered = false;
+
+    function triggerJumpscare() {
+      if (triggered) return;
+      triggered = true;
+
+      const scare = document.getElementById("jumpscare");
+      const sound = document.getElementById("scream");
+
+      scare.style.display = "flex";
+      sound.volume = 1.0;
+      sound.play();
+    }
+
+    document.getElementById("cat").addEventListener("click", () => {
+      // 30% chance immediate scare
+      if (Math.random() < 0.3) {
+        triggerJumpscare();
+      } else {
+        alert("Cats are calming 😌");
+      }
+    });
+
+    document.getElementById("bunny").addEventListener("click", () => {
+      // Delayed scare (worse psychologically)
+      setTimeout(triggerJumpscare, 3000 + Math.random() * 4000);
+      alert("Bunnies are so innocent 🐰");
+    });
+
+    // Optional: random scare even without clicking
+    setTimeout(() => {
+      if (Math.random() < 0.2) triggerJumpscare();
+    }, 8000);
+  </script>
+
+</body>
+</html>
